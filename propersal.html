@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Got to Jaidee — A Pixel Mixtape</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1a1a2e;
+      --accent: #ff4d6d;
+      --text: #f3e9dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Press Start 2P', cursive;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .hidden { display: none !important; }
+    .scene {
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+    .scene.active { display: flex; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .pixel-container {
+      position: relative;
+      display: inline-block;
+      image-rendering: pixelated;
+    }
+    .pixel-cell {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+    }
+    @media (max-width: 640px) {
+      .pixel-cell { width: 12px; height: 12px; }
+    }
+    .pixel-btn {
+      background: #2a2a40;
+      border: 4px solid var(--text);
+      color: var(--text);
+      padding: 1rem 1.5rem;
+      font-family: inherit;
+      font-size: 0.7rem;
+      cursor: pointer;
+      box-shadow: 6px 6px 0 #000;
+      transition: transform .1s, box-shadow .1s;
+      margin: 0.5rem;
+      line-height: 1.4;
+    }
+    .pixel-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 4px 4px 0 #000;
+    }
+    .pixel-btn.primary { background: var(--accent); color: #fff; border-color: #fff; }
+    .pixel-btn.green   { background: #06d6a0; color: #1a1a2e; }
+    .pixel-btn.yellow  { background: #ffbe0b; color: #1a1a2e; }
+    .pixel-btn.red     { background: #ef476f; color: #fff; }
+    .typewriter {
+      white-space: pre-wrap;
+      line-height: 2;
+      min-height: 8rem;
+      text-align: left;
+    }
+    .progress {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #ffffff33;
+      border: 2px solid #fff;
+    }
+    .dot.active { background: #fff; }
+    .music-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 50;
+      background: #2a2a40;
+      border: 2px solid #fff;
+      padding: 0.5rem;
+      font-family: inherit;
+      font-size: 0.6rem;
+      cursor: pointer;
+    }
+    .admin-link {
+      position: fixed;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      color: #ffffff44;
+      font-size: 0.6rem;
+      cursor: pointer;
+      z-index: 50;
+    }
+    textarea, input {
+      font-family: inherit;
+      outline: none;
+    }
+    table { border-collapse: collapse; width: 100%; }
+    th, td {
+      border: 1px solid #fff;
+      padding: 0.5rem;
+      font-size: 0.55rem;
+      text-align: left;
+      vertical-align: top;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Music toggle -->
+  <button id="musicBtn" class="music-toggle">▶ Mixtape</button>
+
+  <div id="app">
+    <!-- LOADING -->
+    <section id="loading" class="scene active">
+      <h1 class="text-2xl md:text-4xl mb-4 text-pink-400">GOT → JAIDEE</h1>
+      <p class="text-xs md:text-sm mb-8 opacity-80">A pixel mixtape</p>
+      <div id="art-loading" class="pixel-container mb-8"></div>
+      <button id="openBtn" class="pixel-btn primary">OPEN MIXTAPE</button>
+    </section>
+
+    <!-- SCENE 1 -->
+    <section id="scene1" class="scene">
+      <div id="art-scene1" class="pixel-container mb-6"></div>
+      <h2 class="text-lg md:text-2xl mb-4 text-yellow-300">1. The First Time I Saw You</h2>
+      <p class="text-[10px] md:text-xs leading-loose max-w-lg mb-8 opacity-90">
+        The room got quiet.<br />And somehow, you were the only thing I could see.
+      </p>
+      <button class="pixel-btn next-btn" data-next="scene2">Next ▶</button>
+    </section>
+
+    <!-- SCENE 2 -->
+    <section id="scene2" class="scene">
+      <div id="art-scene2" class="pixel-container mb-6"></div>
+      <h2 class="text-lg md:text-2xl mb-4 text-yellow-300">2. Every Moment With You</h2>
+      <p class="text-[10px] md:text-xs leading-loose max-w-lg mb-8 opacity-90">
+        Coffee, random chats, late-night laughs...<br />The small things became my favorite things.
+      </p>
+      <button class="pixel-btn next-btn" data-next="scene3">Next ▶</button>
+    </section>
+
+    <!-- SCENE 3 -->
+    <section id="scene3" class="scene">
+      <div id="art-scene3" class="pixel-container mb-6"></div>
+      <h2 class="text-lg md:text-2xl mb-4 text-yellow-300">3. The Song That Reminds Me of You</h2>
+      <p class="text-[10px] md:text-xs leading-loose max-w-lg mb-6 opacity-90">
+        Every beat takes me back to you.<br />Play it on repeat.
+      </p>
+      <button id="playSongBtn" class="pixel-btn yellow mb-4">▶ Play song</button><br />
+      <button class="pixel-btn next-btn" data-next="scene4">Next ▶</button>
+    </section>
+
+    <!-- SCENE 4 -->
+    <section id="scene4" class="scene">
+      <h2 class="text-lg md:text-2xl mb-4 text-yellow-300">4. What I Want To Say</h2>
+      <div id="letterText" class="typewriter max-w-xl text-[10px] md:text-xs mx-auto mb-6"></div>
+      <button id="letterNextBtn" class="pixel-btn next-btn hidden" data-next="scene5">Next ▶</button>
+    </section>
+
+    <!-- SCENE 5 -->
+    <section id="scene5" class="scene">
+      <div id="art-scene5" class="pixel-container mb-6"></div>
+      <h2 class="text-lg md:text-2xl mb-4 text-yellow-300">5. The Way You Make Me Feel</h2>
+      <p class="text-[10px] md:text-xs leading-loose max-w-lg mb-8 opacity-90">
+        Safe, happy, and a little braver than before.<br />I think I'm ready to say it.
+      </p>
+      <button class="pixel-btn next-btn" data-next="final">Next ▶</button>
+    </section>
+
+    <!-- FINAL QUESTION -->
+    <section id="final" class="scene">
+      <div id="art-final" class="pixel-container mb-6"></div>
+      <h2 class="text-xl md:text-3xl mb-4 text-pink-400">Jaidee,</h2>
+      <p class="text-sm mb-8">Will you be my girlfriend?</p>
+      <div class="flex flex-wrap justify-center">
+        <button onclick="choose('yes')" class="pixel-btn green">YES 💖</button>
+        <button onclick="choose('time')" class="pixel-btn yellow">GIVE ME TIME</button>
+        <button onclick="choose('no')" class="pixel-btn red">NO</button>
+      </div>
+
+      <div id="replyArea" class="hidden mt-8 max-w-lg w-full">
+        <p id="choiceResult" class="text-xs mb-4"></p>
+        <div id="replyForm">
+          <input id="replyName" type="text" placeholder="Your name (optional)"
+            class="w-full mb-3 p-3 text-xs bg-slate-800 border-2 border-white text-white" />
+          <textarea id="replyMessage" placeholder="Your private reply..." rows="4"
+            class="w-full mb-3 p-3 text-xs bg-slate-800 border-2 border-white text-white"></textarea>
+          <button onclick="sendReply()" class="pixel-btn primary w-full">SEND</button>
+        </div>
+        <div id="sendConfirm" class="hidden text-green-400 text-xs mt-4">
+          Sent & saved 💌<br />Got will see it in his dashboard.
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin" class="scene">
+      <div id="adminLogin" class="max-w-md w-full">
+        <h2 class="text-xl mb-6 text-pink-400">Got's Dashboard</h2>
+        <input id="adminPin" type="password" placeholder="Enter PIN"
+          class="w-full mb-4 p-3 text-xs bg-slate-800 border-2 border-white text-white text-center" />
+        <button onclick="loginAdmin()" class="pixel-btn primary w-full">UNLOCK</button>
+      </div>
+
+      <div id="adminPanel" class="hidden w-full max-w-4xl">
+        <h2 class="text-xl mb-4 text-pink-400">Private Replies</h2>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button onclick="exportReplies()" class="pixel-btn">Export JSON</button>
+          <button onclick="clearReplies()" class="pixel-btn red">Clear All</button>
+          <button onclick="goTo('loading')" class="pixel-btn">Back to Site</button>
+        </div>
+        <div class="overflow-auto max-h-[60vh]">
+          <table id="repliesTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Choice</th>
+                <th>Name</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Progress dots -->
+  <div id="progress" class="progress"></div>
+
+  <!-- Admin trigger -->
+  <div id="adminLink" class="admin-link" title="For Got only">🔒</div>
+
+  <script>
+    /* ================= CONFIG ================= */
+    const CONFIG = {
+      // เปลี่ยน PIN ตรงนี้
+      adminPin: '2401',
+
+      // ถ้ามี backend proxy สำหรับส่งเมล์ผ่าน Resend ให้ใส่ URL
+      // ตัวอย่าง: '/api/send' หรือ 'https://your-vercel-app.vercel.app/api/send'
+      emailEndpoint: '',
+
+      // fallback mailto (ถ้าไม่ได้ต่อ backend)
+      notifyEmail: ''
+    };
+
+    /* ================= STATE ================= */
+    const storyIds = ['scene1', 'scene2', 'scene3', 'scene4', 'scene5'];
+    let current = 'loading';
+    let choice = null;
+    let letterTimer = null;
+
+    /* ================= PIXEL ART DATA ================= */
+    const paletteHeart = { 'R': '#ff4d6d' };
+    const heartMap = [
+      "  R R   R R  ",
+      " R R R R R R ",
+      " R R R R R R ",
+      "  R R R R R  ",
+      "   R R R R   ",
+      "    R R R    ",
+      "     R R     ",
+      "      R      ",
+      "             "
+    ];
+
+    const paletteScene1 = { 'Y': '#ffd166', 'R': '#ff4d6d', 'P': '#ff99c8', 'G': '#06d6a0' };
+    const scene1Map = [
+      "                         ",
+      "  Y     Y        Y       ",
+      "      Y     Y        Y   ",
+      "                         ",
+      "                         ",
+      "           R R           ",
+      "          R R R          ",
+      "         R R R R         ",
+      "          R R R          ",
+      "           R R           ",
+      "                         ",
+      "   P P              G G  ",
+      "   P P              G G  ",
+      "  P P P            G G G ",
+      "  P P P            G G G "
+    ];
+
+    const paletteScene2 = {
+      'K': '#4a4e69', 'W': '#f2e9e4', 'R': '#ff4d6d',
+      'B': '#8d99ae', 'C': '#d4a373', 'O': '#6f4e37',
+      'T': '#90e0ef', 'Y': '#ffd166'
+    };
+    const scene2Map = [
+      "                         ",
+      "  K K K K K        B B   ",
+      "  K W W W K       B W B  ",
+      "  K W R W K      B W W B ",
+      "  K W W W K      B B B B ",
+      "  K K K K K              ",
+      "                         ",
+      "       C C           T T ",
+      "       C O C        T T T",
+      "       C C C        T T T",
+      "      C C C C         T  ",
+      "                         ",
+      "  Y Y Y  Y Y Y  Y Y Y    ",
+      "                         ",
+      "                         "
+    ];
+
+    const paletteScene3 = { 'T': '#8d99ae', 'W': '#ffffff', 'K': '#11111f', 'C': '#a8dadc' };
+    const scene3Map = [
+      "                         ",
+      "   T T T T T T T T T     ",
+      "   T W W W W W W W T     ",
+      "   T W K K K K K W T     ",
+      "   T W K C C C K W T     ",
+      "   T W K C W C K W T     ",
+      "   T W K C C C K W T     ",
+      "   T W K K K K K W T     ",
+      "   T W W W W W W W T     ",
+      "   T T T T T T T T T     ",
+      "                         "
+    ];
+
+    const paletteScene4 = { 'L': '#f3e9dc', 'R': '#ff4d6d' };
+    const scene4Map = [
+      "                         ",
+      "        L L L L L        ",
+      "       L L L L L L       ",
+      "      L L L L L L L      ",
+      "     L L L L L L L L     ",
+      "     L L L L L L L L     ",
+      "      L L L L L L L      ",
+      "       L L L L L L       ",
+      "        L L L L L        ",
+      "                         ",
+      "        R R R R R        ",
+      "         R R R R         ",
+      "          R R R          "
+    ];
+
+    const paletteScene5 = { 'P': '#ff99c8', 'G': '#06d6a0', 'H': '#cdb4db', 'R': '#ff4d6d' };
+    const scene5Map = [
+      "                         ",
+      "                         ",
+      "      P P          G G   ",
+      "      P P          G G   ",
+      "     P P P        G G G  ",
+      "     P P P        G G G  ",
+      "        H H H H H        ",
+      "        H H H H H        ",
+      "        H H H H H        ",
+      "                         ",
+      "        R R R R R        ",
+      "         R R R R         ",
+      "          R R R          "
+    ];
+
+    /* ================= PIXEL RENDERER ================= */
+    function renderPixelArt(id, map, palette) {
+      const container = document.getElementById(id);
+      if (!container) return;
+      const cols = Math.max(...map.map(r => r.length));
+      const px = window.innerWidth < 640 ? 12 : 16;
+      container.style.width = `${cols * px}px`;
+      container.style.height = `${map.length * px}px`;
+      container.innerHTML = '';
+      map.forEach((row, y) => {
+        const line = row.padEnd(cols, ' ');
+        for (let x = 0; x < cols; x++) {
+          const c = line[x];
+          if (c === ' ' || !palette[c]) continue;
+          const cell = document.createElement('div');
+          cell.className = 'pixel-cell';
+          cell.style.left = `${x * px}px`;
+          cell.style.top = `${y * px}px`;
+          cell.style.backgroundColor = palette[c];
+          container.appendChild(cell);
+        }
+      });
+    }
+
+    /* ================= NAVIGATION ================= */
+    function setupProgress() {
+      const bar = document.getElementById('progress');
+      bar.innerHTML = '';
+      storyIds.forEach(id => {
+        const d = document.createElement('div');
+        d.className = 'dot';
+        d.id = `dot-${id}`;
+        bar.appendChild(d);
+      });
+    }
+
+    function updateProgress(id) {
+      const idx = storyIds.indexOf(id);
+      const bar = document.getElementById('progress');
+      bar.style.opacity = idx >= 0 ? '1' : '0';
+      storyIds.forEach((sid, i) => {
+        const d = document.getElementById(`dot-${sid}`);
+        if (d) d.classList.toggle('active', i === idx);
+      });
+    }
+
+    function goTo(id) {
+      document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      current = id;
+      updateProgress(id);
+      if (id === 'scene4') startLetter();
+      if (id === 'admin') resetAdmin();
+      window.scrollTo(0, 0);
+    }
+
+    /* ================= TYPEWRITER LETTER ================= */
+    function startLetter() {
+      const el = document.getElementById('letterText');
+      const btn = document.getElementById('letterNextBtn');
+      el.textContent = '';
+      btn.classList.add('hidden');
+      clearInterval(letterTimer);
+
+      const lines = [
+        "Jaidee,",
+        "",
+        "There are a million things I could say,",
+        "but they all come down to one:",
+        "",
+        "You make my ordinary days feel like pixelated magic.",
+        "",
+        "So before the song ends..."
+      ];
+      const full = lines.join('\n');
+      let i = 0;
+      letterTimer = setInterval(() => {
+        el.textContent += full[i];
+        i++;
+        if (i >= full.length) {
+          clearInterval(letterTimer);
+          btn.classList.remove('hidden');
+        }
+      }, 35);
+    }
+
+    /* ================= MUSIC PLAYER (Web Audio) ================= */
+    class MusicPlayer {
+      constructor() {
+        this.ctx = null;
+        this.playing = false;
+        this.step = 0;
+        this.chords = [
+          [261.63, 329.63, 392.00], // C
+          [220.00, 261.63, 329.63], // Am
+          [246.94, 293.66, 349.23], // Bdim-ish
+          [196.00, 246.94, 293.66]  // G
+        ];
+      }
+      toggle() { this.playing ? this.stop() : this.play(); }
+      play() {
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        this.playing = true;
+        document.getElementById('musicBtn').textContent = '⏸ Mixtape';
+        this.schedule();
+      }
+      stop() {
+        this.playing = false;
+        if (this.ctx) { this.ctx.close(); this.ctx = null; }
+        document.getElementById('musicBtn').textContent = '▶ Mixtape';
+      }
+      schedule() {
+        if (!this.playing || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        const chord = this.chords[this.step % this.chords.length];
+        chord.forEach(f => this.playTone(f, t, 0.8));
+        this.playKick(t);
+        this.step++;
+        setTimeout(() => this.schedule(), 1200);
+      }
+      playTone(freq, t, dur) {
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.value = freq;
+        o.connect(g);
+        g.connect(this.ctx.destination);
+        g.gain.setValueAtTime(0.06, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.start(t);
+        o.stop(t + dur);
+      }
+      playKick(t) {
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.frequency.setValueAtTime(150, t);
+        o.frequency.exponentialRampToValueAtTime(0.01, t + 0.15);
+        g.gain.setValueAtTime(0.2, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+        o.connect(g);
+        g.connect(this.ctx.destination);
+        o.start(t);
+        o.stop(t + 0.15);
+      }
+    }
+    const music = new MusicPlayer();
+
+    /* ================= CHOICE & REPLY ================= */
+    function choose(option) {
+      choice = option;
+      const map = {
+        yes:  "She said YES! 🎉",
+        time: "Take all the time you need. I'll be here.",
+        no:   "Thank you for being honest with me."
+      };
+      document.getElementById('choiceResult').textContent = map[option];
+      document.getElementById('replyArea').classList.remove('hidden');
+      if (option === 'yes') fireConfetti();
+    }
+
+    async function sendReply() {
+      const name = document.getElementById('replyName').value.trim();
+      const message = document.getElementById('replyMessage').value.trim();
+
+      const data = {
+        id: Date.now(),
+        date: new Date().toISOString(),
+        choice,
+        name,
+        message,
+        userAgent: navigator.userAgent
+      };
+
+      // บันทึกหลังกด Send เท่านั้น
+      const replies = JSON.parse(localStorage.getItem('gotjaidee_replies') || '[]');
+      replies.push(data);
+      localStorage.setItem('gotjaidee_replies', JSON.stringify(replies));
+
+      // ส่งอีเมล์ (ผ่าน backend proxy หรือ mailto fallback)
+      if (CONFIG.emailEndpoint) {
+        try {
+          await fetch(CONFIG.emailEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+        } catch (e) {
+          console.error('Email endpoint failed', e);
+        }
+      } else if (CONFIG.notifyEmail) {
+        const body = encodeURIComponent(
+          `Choice: ${choice}\nName: ${name || '-'}\nMessage:\n${message || '-'}`
+        );
+        window.location.href = `mailto:${CONFIG.notifyEmail}?subject=Jaidee replied: ${choice}&body=${body}`;
+      }
+
+      document.getElementById('replyForm').classList.add('hidden');
+      document.getElementById('sendConfirm').classList.remove('hidden');
+      if (choice === 'yes') fireConfetti();
+    }
+
+    function fireConfetti() {
+      const colors = ['#ff4d6d', '#ffd166', '#06d6a0', '#90e0ef', '#ffffff'];
+      for (let i = 0; i < 60; i++) {
+        const el = document.createElement('div');
+        el.style.position = 'fixed';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.top = '-10px';
+        el.style.width = '8px';
+        el.style.height = '8px';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.zIndex = 9999;
+        el.style.transition = `top ${1.5 + Math.random() * 2}s ease-in, transform 2s linear`;
+        document.body.appendChild(el);
+        setTimeout(() => {
+          el.style.top = '110vh';
+          el.style.transform = `rotate(${Math.random() * 360}deg)`;
+        }, 50);
+        setTimeout(() => el.remove(), 3500);
+      }
+    }
+
+    /* ================= ADMIN DASHBOARD ================= */
+    function resetAdmin() {
+      document.getElementById('adminPin').value = '';
+      document.getElementById('adminPanel').classList.add('hidden');
+    }
+
+    function loginAdmin() {
+      const pin = document.getElementById('adminPin').value;
+      if (pin === CONFIG.adminPin) {
+        document.getElementById('adminPanel').classList.remove('hidden');
+        renderReplies();
+      } else {
+        alert('Wrong PIN');
+      }
+    }
+
+    function renderReplies() {
+      const tbody = document.querySelector('#repliesTable tbody');
+      tbody.innerHTML = '';
+      const replies = JSON.parse(localStorage.getItem('gotjaidee_replies') || '[]');
+      if (replies.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4">No replies yet</td></tr>';
+        return;
+      }
+      replies.slice().reverse().forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${new Date(r.date).toLocaleString()}</td>
+          <td>${escapeHtml(r.choice)}</td>
+          <td>${escapeHtml(r.name || '-')}</td>
+          <td>${escapeHtml(r.message || '')}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportReplies() {
+      const data = localStorage.getItem('gotjaidee_replies') || '[]';
+      const blob = new Blob([data], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'jaidee_replies.json';
+      a.click();
+    }
+
+    function clearReplies() {
+      if (confirm('Delete all replies? This cannot be undone.')) {
+        localStorage.removeItem('gotjaidee_replies');
+        renderReplies();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /* ================= INIT ================= */
+    function init() {
+      renderPixelArt('art-loading', heartMap, paletteHeart);
+      renderPixelArt('art-scene1', scene1Map, paletteScene1);
+      renderPixelArt('art-scene2', scene2Map, paletteScene2);
+      renderPixelArt('art-scene3', scene3Map, paletteScene3);
+      renderPixelArt('art-scene4', scene4Map, paletteScene4);
+      renderPixelArt('art-scene5', scene5Map, paletteScene5);
+      renderPixelArt('art-final', heartMap, paletteHeart);
+
+      setupProgress();
+
+      document.getElementById('openBtn').addEventListener('click', () => goTo('scene1'));
+      document.getElementById('musicBtn').addEventListener('click', () => music.toggle());
+      document.getElementById('playSongBtn')?.addEventListener('click', () => music.play());
+      document.getElementById('adminLink').addEventListener('click', () => goTo('admin'));
+
+      document.querySelectorAll('.next-btn').forEach(btn => {
+        btn.addEventListener('click', () => goTo(btn.dataset.next));
+      });
+
+      if (location.hash === '#admin') goTo('admin');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
